@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/ratekit-mark-dark.svg">
-  <img src="assets/ratekit-mark.svg" alt="ratekit logo" width="88">
-</picture>
+<img src="assets/ratekit-mark.svg" alt="ratekit logo" width="88">
 
 # ratekit
 
