@@ -72,7 +72,7 @@
         font-size="17" fill="#77828F">ratekit</text>
 
   <!-- Request: the quick start in README.md (event e-2). Response: the 202 body in the
-       README API table. Comment lines: the quick start tariff and resulting balance. -->
+       API table in docs/api.md. Comment lines: the quick start tariff and resulting balance. -->
   <g font-family="SF Mono, Menlo, Consolas, monospace" font-size="15" xml:space="preserve">
     <text x="726" y="218"><tspan fill="#F2B84B">$</tspan><tspan fill="#E6EDF3"> curl -X POST localhost:8081/v1/events \</tspan></text>
     <text x="726" y="242" fill="#E6EDF3">    -H "X-Api-Key: $SHOP" \</text>

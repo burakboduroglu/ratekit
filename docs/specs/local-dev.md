@@ -78,7 +78,7 @@ podman compose -f compose.yaml -f compose.secure.yaml down       # same two file
 - **What changes:** the HOST (`localhost:9092`) and INTERNAL (`kafka:19092`) listeners use `SASL_SSL` with `SCRAM-SHA-512`; the controller listener stays internal. Users: `ingest`, `rating`, `billing` and `admin` (broker and CLI). A one-shot `kafka-init` container adds ACLs: ingest writes `usage-events`; rating reads it as group `ratekit-rating` and writes `usage-events.dlq`; billing may only describe `usage-events` and the group (all it needs for `describeTopics`, `listOffsets` and `listConsumerGroupOffsets`).
 - **Passwords** are development defaults (`ratekit-dev-<user>`, store password `ratekit-dev-store`); override with `KAFKA_ADMIN_PASSWORD`, `KAFKA_INGEST_PASSWORD`, `KAFKA_RATING_PASSWORD`, `KAFKA_BILLING_PASSWORD` and `KAFKA_STORE_PASSWORD` (the same variables for `scripts/kafka-certs.sh` and `up`). SCRAM users are written when the broker is first formatted, so after a change run `down` first.
 - **Services** need no code change: the overlay sets `SPRING_KAFKA_SECURITY_PROTOCOL`, `SPRING_KAFKA_PROPERTIES_SASL_MECHANISM`, `..._SASL_JAAS_CONFIG` and `..._SSL_TRUSTSTORE_*`.
-- **CLI:** `.kafka-certs/secrets` is mounted at `/etc/kafka/secrets` in the broker, with `client.properties` holding the admin login. The dead-letter command from the README becomes:
+- **CLI:** `.kafka-certs/secrets` is mounted at `/etc/kafka/secrets` in the broker, with `client.properties` holding the admin login. The dead-letter command from [running ratekit](../running.md) becomes:
 
   ```sh
   podman compose -f compose.yaml -f compose.secure.yaml exec kafka /opt/kafka/bin/kafka-console-consumer.sh \
