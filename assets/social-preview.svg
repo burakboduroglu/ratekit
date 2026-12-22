@@ -1,0 +1,91 @@
+<!--
+  GitHub social preview card, 1280x640. The SVG is the source; regenerate the PNG with:
+    rsvg-convert -w 1280 -h 640 assets/social-preview.svg -o assets/social-preview.png
+  GitHub has no API for the social preview, so the PNG is uploaded by hand under
+  Settings > General > Social preview.
+-->
+<svg width="1280" height="640" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1A212C"/><stop offset="0.55" stop-color="#0F141B"/><stop offset="1" stop-color="#080A0F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="1040" cy="150" r="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2B84B" stop-opacity="0.16"/><stop offset="1" stop-color="#F2B84B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="termShadow" x="-30%" y="-30%" width="170%" height="170%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="30" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <!-- mark: assets/ratekit-mark.svg, scaled to 96px with rounded corners -->
+  <g transform="translate(88, 96) scale(0.09375)">
+    <rect width="1024" height="1024" rx="232" fill="#0D1117"/>
+    <g transform="translate(62 -62)">
+      <g transform="rotate(45 512 512)">
+        <path d="M322 400 L512 210 L702 400 V880 H322 Z" fill="#F0F6FC" stroke="#F0F6FC" stroke-width="44" stroke-linejoin="round"/>
+        <circle cx="512" cy="372" r="58" fill="#0D1117"/>
+      </g>
+      <g fill="#F2B84B">
+        <rect x="289" y="590" width="70" height="110" rx="8"/>
+        <rect x="385" y="520" width="70" height="180" rx="8"/>
+        <rect x="481" y="450" width="70" height="250" rx="8"/>
+      </g>
+    </g>
+  </g>
+
+  <text x="88" y="292" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+        font-size="80" font-weight="700" fill="#FFFFFF" letter-spacing="-2">ratekit</text>
+
+  <text x="90" y="352" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+        font-size="26" font-weight="500" fill="#E3E9F1">Open-source usage metering and rating engine</text>
+  <text x="90" y="394" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+        font-size="26" font-weight="500" fill="#96A1AF">Usage events in, priced charges out.</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif"
+     font-size="22" font-weight="600" fill="#E8EDF4">
+    <rect x="90" y="456" width="116" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.08" stroke="#F2B84B" stroke-opacity="0.35"/>
+    <text x="148" y="486" text-anchor="middle">Java 21</text>
+    <rect x="222" y="456" width="104" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.08" stroke="#F2B84B" stroke-opacity="0.35"/>
+    <text x="274" y="486" text-anchor="middle">Kafka</text>
+    <rect x="342" y="456" width="150" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.08" stroke="#F2B84B" stroke-opacity="0.35"/>
+    <text x="417" y="486" text-anchor="middle">PostgreSQL</text>
+    <rect x="508" y="456" width="144" height="46" rx="23" fill="#FFFFFF" fill-opacity="0.08" stroke="#F2B84B" stroke-opacity="0.35"/>
+    <text x="580" y="486" text-anchor="middle">Apache-2.0</text>
+  </g>
+
+  <text x="90" y="566" font-family="SF Mono, Menlo, Consolas, monospace"
+        font-size="19" fill="#717D8D">github.com/burakboduroglu/ratekit</text>
+
+  <!-- terminal -->
+  <g filter="url(#termShadow)">
+    <rect x="700" y="140" width="500" height="368" rx="16" fill="#0A0D12" stroke="#2A3240" stroke-width="1"/>
+  </g>
+  <rect x="700" y="140" width="500" height="44" rx="16" fill="#171D27"/>
+  <rect x="700" y="168" width="500" height="16" fill="#171D27"/>
+  <circle cx="726" cy="162" r="6" fill="#FF5F57"/>
+  <circle cx="748" cy="162" r="6" fill="#FEBC2E"/>
+  <circle cx="770" cy="162" r="6" fill="#28C840"/>
+  <text x="950" y="168" text-anchor="middle" font-family="SF Mono, Menlo, Consolas, monospace"
+        font-size="17" fill="#77828F">ratekit</text>
+
+  <!-- Request: the quick start in README.md (event e-2). Response: the 202 body in the
+       README API table. Comment lines: the quick start tariff and resulting balance. -->
+  <g font-family="SF Mono, Menlo, Consolas, monospace" font-size="15" xml:space="preserve">
+    <text x="726" y="218"><tspan fill="#F2B84B">$</tspan><tspan fill="#E6EDF3"> curl -X POST localhost:8081/v1/events \</tspan></text>
+    <text x="726" y="242" fill="#E6EDF3">    -H "X-Api-Key: $SHOP" \</text>
+    <text x="726" y="266" fill="#E6EDF3">    -H 'Content-Type: application/json' \</text>
+    <text x="726" y="290" fill="#E6EDF3">    -d '{"eventId":"e-2","accountId":"acc-demo",</text>
+    <text x="726" y="314" fill="#E6EDF3">         "meter":"sms","quantity":10,</text>
+    <text x="726" y="338" fill="#E6EDF3">         "occurredAt":"'$NOW'"}'</text>
+
+    <text x="726" y="374" fill="#7EE787" font-weight="700">202 Accepted</text>
+    <text x="726" y="398" fill="#B6C2CF">{"eventId":"e-2","accountId":"acc-demo",</text>
+    <text x="726" y="422" fill="#B6C2CF"> "status":"ACCEPTED"}</text>
+
+    <text x="726" y="458" fill="#77828F"># 100 free SMS a month, then 0.05 each</text>
+    <text x="726" y="482" fill="#77828F"># after e-1 (95 SMS): balance 99.7500</text>
+  </g>
+</svg>
