@@ -495,7 +495,7 @@ Defaults suit the Compose setup. Any property can be overridden with a Spring en
 ## Project layout
 
 ```
-assets/    logo and animated architecture diagram
+assets/    logo, animated diagrams, social preview card (upload the PNG by hand: Settings > General > Social preview)
 common/    shared event contract, money rules, topic names
 ingest/    REST endpoint and Kafka producer
 rating/    Kafka consumer, tariff domain, persistence, Flyway migrations
